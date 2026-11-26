@@ -1,16 +1,36 @@
-# medical_ui_app
+# Medical Appointment App (UI)
 
-A new Flutter project.
+A Flutter UI for booking doctor appointments: find a doctor, pick a time, and pay.
 
-## Getting Started
+## Screens
 
-This project is a starting point for a Flutter application.
+- Home and feed
+- Doctor information with ratings
+- Schedule selection (weekly date picker, time range)
+- Map with nearby doctors (Google Maps, geolocator, places)
+- Booking overview and payment processing
+- Chat and profile
+- Bottom sheets, floating actions and staggered animations
 
-A few resources to get you started if this is your first Flutter project:
+(TODO: add screenshots.)
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Tech stack
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Flutter, Dart, flutter_screenutil, google_maps_flutter, geolocator, geocoding, flutter_google_places, flutter_rating_bar, flutter_staggered_animations, weekly_date_picker.
+
+Note: front-end UI only, no backend.
+
+## Getting started
+
+```bash
+git clone https://github.com/eslamahmedfahmy/medical_ui_app.git
+cd medical_ui_app
+flutter pub get
+flutter run
+```
+
+(Google Maps needs your own API key.)
+
+## Author
+
+**Eslam Fahmy** · [LinkedIn](https://www.linkedin.com/in/eslam-ahmed-fahmy-340220202)
