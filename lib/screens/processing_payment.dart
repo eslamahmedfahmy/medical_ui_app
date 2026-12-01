@@ -5,7 +5,7 @@ import 'package:medical_ui_app/constant/color_constant.dart';
 import 'bottom_nav.dart';
 
 class ProcessingPaymentPage extends StatefulWidget {
-  const ProcessingPaymentPage({Key? key}) : super(key: key);
+  const ProcessingPaymentPage({super.key});
 
   @override
   State<ProcessingPaymentPage> createState() => _ProcessingPaymentPageState();

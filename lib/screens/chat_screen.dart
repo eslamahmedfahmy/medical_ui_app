@@ -9,7 +9,7 @@ import '../constant/constant_list/chat_constant.dart';
 import '../constant/string_constant.dart';
 
 class ChatScreen extends StatefulWidget {
-  const ChatScreen({Key? key,}) : super(key: key);
+  const ChatScreen({super.key,});
 
   @override
   State<ChatScreen> createState() => _ChatScreenState();
@@ -25,6 +25,12 @@ class _ChatScreenState extends State<ChatScreen> with AutomaticKeepAliveClientMi
       duration: const Duration(milliseconds: 500),
     );
     _animationController.forward(from: 0.5);
+  }
+
+  @override
+  void dispose() {
+    _animationController.dispose();
+    super.dispose();
   }
 
   @override
@@ -51,11 +57,10 @@ class _ChatScreenState extends State<ChatScreen> with AutomaticKeepAliveClientMi
           body: VisibilityDetector(
             key: UniqueKey(),
             onVisibilityChanged: (visiblityInfo) {
+            if (!mounted) return;
               if (visiblityInfo.visibleFraction > 0.8) {
-                print('srat===========');
                 _animationController.forward();
               } else {
-                print('srat====2222=======');
 
                 _animationController.reset();
               }

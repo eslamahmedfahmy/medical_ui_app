@@ -69,13 +69,13 @@ class DoctorList extends StatelessWidget {
   final String? address;
 
   const DoctorList({
-    Key? key,
+    super.key,
     required this.titles,
     required this.subtitle,
     this.desc,
     this.image,
     this.address,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

@@ -66,12 +66,12 @@ class AllergiesList extends StatelessWidget {
   final String? desc1;
 
   const AllergiesList({
-    Key? key,
+    super.key,
     required this.titles,
     required this.subtitle,
     this.desc,
     this.desc1,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -126,7 +126,7 @@ class AllergiesList extends StatelessWidget {
                 iconSize: 25.h,
                 iconDisabledColor: kGreyColor,
                 iconColor: kRedColor,
-                valueChanged: (_isFavorite) {},
+                valueChanged: (isFavorite) {},
               ),
               SizedBox(
                 width: 8.w,

@@ -13,11 +13,11 @@ class BookingOverviewPage extends StatefulWidget {
   final TimeOfDay endTime;
 
   const BookingOverviewPage({
-    Key? key,
+    super.key,
     required this.selectedDay,
     required this.startTime,
     required this.endTime,
-  }) : super(key: key);
+  });
 
   @override
   State<BookingOverviewPage> createState() => _BookingOverviewPageState();

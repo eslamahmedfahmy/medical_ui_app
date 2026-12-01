@@ -10,7 +10,7 @@ import '../constant/color_constant.dart';
 import '../constant/constant_list/profile_list.dart';
 
 class ProfilePage extends StatefulWidget {
-  const ProfilePage({Key? key}) : super(key: key);
+  const ProfilePage({super.key});
 
   @override
   State<ProfilePage> createState() => _ProfilePageState();
@@ -25,6 +25,12 @@ class _ProfilePageState extends State<ProfilePage> with AutomaticKeepAliveClient
       duration: const Duration(milliseconds: 500),
     );
     _animationController.forward(from: 0.5);
+  }
+
+  @override
+  void dispose() {
+    _animationController.dispose();
+    super.dispose();
   }
 
   @override
@@ -50,11 +56,10 @@ class _ProfilePageState extends State<ProfilePage> with AutomaticKeepAliveClient
           body: VisibilityDetector(
             key: UniqueKey(),
             onVisibilityChanged: (visiblityInfo) {
+            if (!mounted) return;
               if (visiblityInfo.visibleFraction > 0.8) {
-                print('srat===========');
                 _animationController.forward();
               } else {
-                print('srat====2222=======');
 
                 _animationController.reset();
               }

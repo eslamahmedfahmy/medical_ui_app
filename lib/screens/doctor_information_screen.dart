@@ -4,11 +4,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:medical_ui_app/constant/color_constant.dart';
 import 'package:medical_ui_app/constant/string_constant.dart';
-import 'package:medical_ui_app/screens/select_schedule_Screen.dart';
+import 'package:medical_ui_app/screens/select_schedule_screen.dart';
 import '../constant/image_constant.dart';
 
 class DoctorImformationPage extends StatefulWidget {
-  const DoctorImformationPage({Key? key}) : super(key: key);
+  const DoctorImformationPage({super.key});
 
   @override
   State<DoctorImformationPage> createState() => _DoctorImformationPageState();
@@ -82,7 +82,6 @@ class _DoctorImformationPageState extends State<DoctorImformationPage> {
                                     color: kWhiteColor,
                                   ),
                                   onRatingUpdate: (rating) {
-                                    print(rating);
                                   },
                                 ),
                               ],

@@ -82,12 +82,12 @@ class DepressionList extends StatelessWidget {
   final String? desc1;
 
   const DepressionList({
-    Key? key,
+    super.key,
     required this.titles,
     required this.subtitle,
     this.desc,
     this.desc1,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

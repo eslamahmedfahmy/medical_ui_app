@@ -3,17 +3,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:medical_ui_app/constant/color_constant.dart';
-import 'MAPS.dart';
-import 'Profile_screen.dart';
+import 'maps_screen.dart';
+import 'profile_screen.dart';
 import 'chat_screen.dart';
-import 'feed_Screen.dart';
+import 'feed_screen.dart';
 import 'home_screen.dart';
 
 
 class BottomNavPage extends StatefulWidget {
   const BottomNavPage({
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   State<BottomNavPage> createState() => _BottomNavPageState();
@@ -23,7 +23,7 @@ class _BottomNavPageState extends State<BottomNavPage> {
 
 
 
-  Future<bool> showExitPopup(context) async {
+  Future<bool?> showExitPopup(BuildContext context) async {
     return await showDialog(
         context: context,
         builder: (BuildContext context) {
@@ -77,8 +77,11 @@ class _BottomNavPageState extends State<BottomNavPage> {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () => showExitPopup(context),
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop) showExitPopup(context);
+      },
       child: Scaffold(
         body:
         Obx(() {

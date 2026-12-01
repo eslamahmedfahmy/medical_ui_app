@@ -32,7 +32,7 @@ class DoctorListContainer extends StatelessWidget {
                         height: 10.h,
                       ),
                       const DoctorList(
-                        image_location: img6,
+                        imageLocation: img6,
                         titles: doc6,
                         subtitle: available1,
                         desc: dermatology,
@@ -41,7 +41,7 @@ class DoctorListContainer extends StatelessWidget {
                         height: 10.h,
                       ),
                       const DoctorList(
-                        image_location: img5,
+                        imageLocation: img5,
                         desc: cardiology,
                         titles: doc5,
                         subtitle: available3,
@@ -50,7 +50,7 @@ class DoctorListContainer extends StatelessWidget {
                         height: 10.h,
                       ),
                       const DoctorList(
-                        image_location: img4,
+                        imageLocation: img4,
                         desc: dentistry,
                         titles: doc3,
                         subtitle: available2,
@@ -59,7 +59,7 @@ class DoctorListContainer extends StatelessWidget {
                         height: 10.h,
                       ),
                       const DoctorList(
-                        image_location: img3,
+                        imageLocation: img3,
                         desc: dermatology,
                         titles: doc1,
                         subtitle: available1,
@@ -78,17 +78,17 @@ class DoctorListContainer extends StatelessWidget {
 
 class DoctorList extends StatelessWidget {
   final String titles;
-  final String? image_location;
+  final String? imageLocation;
   final String subtitle;
   final String? desc;
 
   const DoctorList({
-    Key? key,
+    super.key,
     required this.titles,
     required this.subtitle,
     this.desc,
-    this.image_location,
-  }) : super(key: key);
+    this.imageLocation,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -119,7 +119,7 @@ class DoctorList extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Image.asset(image_location.toString(), height: 80.h, width: 70.w),
+                    Image.asset(imageLocation.toString(), height: 80.h, width: 70.w),
                     SizedBox(
                       width: 20.w,
                     ),

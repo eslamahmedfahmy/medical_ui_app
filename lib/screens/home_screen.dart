@@ -8,7 +8,7 @@ import '../constant/constant_list/list_constant.dart';
 import '../constant/string_constant.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({Key? key,}) : super(key: key);
+  const HomePage({super.key,});
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -25,6 +25,12 @@ class _HomePageState extends State<HomePage>with AutomaticKeepAliveClientMixin, 
       duration: const Duration(milliseconds: 500),
     );
     _animationController.forward(from: 0.5);
+  }
+
+  @override
+  void dispose() {
+    _animationController.dispose();
+    super.dispose();
   }
 
   @override
@@ -47,11 +53,10 @@ class _HomePageState extends State<HomePage>with AutomaticKeepAliveClientMixin, 
         body: VisibilityDetector(
           key: UniqueKey(),
           onVisibilityChanged: (visiblityInfo) {
+            if (!mounted) return;
             if (visiblityInfo.visibleFraction > 0.8) {
-              print('srat===========');
               _animationController.forward();
             } else {
-              print('srat====2222=======');
 
               _animationController.reset();
             }

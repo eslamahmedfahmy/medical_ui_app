@@ -6,7 +6,7 @@ import '../constant/color_constant.dart';
 import 'booking_overview.dart';
 
 class SelectSchedulePage extends StatefulWidget {
-  const SelectSchedulePage({Key? key}) : super(key: key);
+  const SelectSchedulePage({super.key});
 
   @override
   State<SelectSchedulePage> createState() => _SelectSchedulePageState();
@@ -37,12 +37,12 @@ class _SelectSchedulePageState extends State<SelectSchedulePage> {
   Widget build(BuildContext context) {
     return Container(
       width: 400.w,
-      height: 330.h,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
         color: Colors.grey.shade100,
       ),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
           Padding(
             padding: EdgeInsets.only(top: 10.h, left: 10.w, right: 10.w),
@@ -84,7 +84,7 @@ class _SelectSchedulePageState extends State<SelectSchedulePage> {
           SizedBox(height: 10.h),
           WeeklyDatePicker(
             selectedDigitColor: kWhiteColor,
-            selectedBackgroundColor: kTealColor,
+            selectedDigitBackgroundColor: kTealColor,
             backgroundColor: Colors.transparent,
             selectedDay: _selectedDay,
             changeDay: (value) => setState(() {

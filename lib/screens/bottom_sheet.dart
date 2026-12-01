@@ -8,8 +8,8 @@ import '../constant/string_constant.dart';
 
 class LiveButtonBottomSheet extends StatefulWidget {
   const LiveButtonBottomSheet({
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   State<LiveButtonBottomSheet> createState() => _LiveButtonBottomSheetState();
