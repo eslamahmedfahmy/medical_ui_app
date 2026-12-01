@@ -14,7 +14,7 @@ A Flutter UI for booking doctor appointments: find a doctor, pick a time, and pa
 - Chat and profile
 - Bottom sheets, floating actions and staggered animations
 
-Screenshots from the release web build in headless Chrome at phone size (390 x 844). The screens show the app's built-in demo data.
+Screenshots from the release web build in headless Chrome at phone size (390 x 844), taken after the final font changes. The screens show the app's built-in demo data.
 
 | Home | Community | Consultation | Profile |
 | --- | --- | --- | --- |
@@ -53,6 +53,8 @@ Google Maps needs your own API key. On Android, put `MAPS_API_KEY=your-key` in `
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+Fonts: Montserrat and Mulish are bundled under the SIL Open Font License 1.1. The Mulish license is in [fonts/Mulish/OFL.txt](fonts/Mulish/OFL.txt). Mulish source: https://github.com/googlefonts/mulish
 
 ## Author
 
