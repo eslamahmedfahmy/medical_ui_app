@@ -14,7 +14,13 @@ A Flutter UI for booking doctor appointments: find a doctor, pick a time, and pa
 - Chat and profile
 - Bottom sheets, floating actions and staggered animations
 
-There are no screenshots yet. Run the app to see the screens.
+Screenshots from the release web build in headless Chrome at phone size (390 x 844). The screens show the app's built-in demo data.
+
+| Home | Community | Consultation | Profile |
+| --- | --- | --- | --- |
+| <img src="docs/screenshots/home.png" width="200"> | <img src="docs/screenshots/community.png" width="200"> | <img src="docs/screenshots/chat.png" width="200"> | <img src="docs/screenshots/profile.png" width="200"> |
+
+The map, doctor details, schedule and payment screens are not in the screenshots.
 
 ## Tech stack
 
@@ -41,7 +47,7 @@ Google Maps needs your own API key. On Android, put `MAPS_API_KEY=your-key` in `
 
 - Not run on a phone or emulator. Only the analyzer, the widget tests and CI builds (web and debug APK) were run.
 - The home screen holds its content back for 4 seconds on purpose (staggered animation delay).
-- The "Next Appointment" card on the home screen can overflow by a few pixels on some screen sizes. That is in the original layout and is not changed here.
+- In a widget-test render (which lacks the bold font) the "Next Appointment" card overflowed by 2.6 px. It did not show up in the web build above, but other screen sizes and fonts were not checked.
 - Dependencies that still build on `package:flutter/material.dart` (time_range, favorite_button) are why the app has not moved to `material_ui`. `deprecated_member_use` is ignored in `analysis_options.yaml` for that reason.
 
 ## License
