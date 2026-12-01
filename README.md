@@ -9,7 +9,7 @@ A Flutter UI for booking doctor appointments: find a doctor, pick a time, and pa
 - Home and feed
 - Doctor information with ratings
 - Schedule selection (weekly date picker, time range)
-- Map with nearby doctors (Google Maps, geolocator, places)
+- Map with nearby doctors (Google Maps)
 - Booking overview and payment processing
 - Chat and profile
 - Bottom sheets, floating actions and staggered animations
@@ -24,7 +24,7 @@ The map, doctor details, schedule and payment screens are not in the screenshots
 
 ## Tech stack
 
-Flutter, Dart, flutter_screenutil, google_maps_flutter, geolocator, geocoding, flutter_google_places, flutter_rating_bar, flutter_staggered_animations, weekly_date_picker.
+Flutter, Dart, flutter_screenutil, google_maps_flutter, flutter_rating_bar, flutter_staggered_animations, weekly_date_picker.
 
 Note: front-end UI only, no backend.
 

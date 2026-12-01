@@ -18,9 +18,14 @@ class BottomNavPage extends StatefulWidget {
   State<BottomNavPage> createState() => _BottomNavPageState();
 }
 
-RxInt selectedIndex = 0.obs;
+/// Holds the selected bottom-navigation tab.
+class NavController extends GetxController {
+  final RxInt selectedIndex = 0.obs;
+}
+
 
 class _BottomNavPageState extends State<BottomNavPage> {
+  final NavController _nav = Get.put(NavController());
   Future<bool?> showExitPopup(BuildContext context) async {
     return await showDialog(
         context: context,
@@ -96,7 +101,7 @@ class _BottomNavPageState extends State<BottomNavPage> {
       child: Scaffold(
         body: Obx(() {
           return IndexedStack(
-            index: selectedIndex.value,
+            index: _nav.selectedIndex.value,
             children: const [
               HomePage(),
               FeedPage(),
@@ -192,9 +197,9 @@ class _BottomNavPageState extends State<BottomNavPage> {
               ),
             ],
             onTap: (index) {
-              selectedIndex.value = index;
+              _nav.selectedIndex.value = index;
             },
-            currentIndex: selectedIndex.value,
+            currentIndex: _nav.selectedIndex.value,
           );
         }),
       ),

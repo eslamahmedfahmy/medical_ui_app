@@ -1,7 +1,7 @@
 import 'package:buttons_tabbar/buttons_tabbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
+import 'package:get/get.dart';
 import 'package:medical_ui_app/constant/constant_list/profile_list.dart';
 import 'package:medical_ui_app/screens/bottom_nav.dart';
 import 'package:visibility_detector/visibility_detector.dart';
@@ -49,7 +49,7 @@ class _FeedPageState extends State<FeedPage> with AutomaticKeepAliveClientMixin,
   Widget build(BuildContext context) {
     super.build(context);
     return Obx(() {
-     selectedIndex.value;
+     Get.find<NavController>().selectedIndex.value;
       return Container(
         decoration: const BoxDecoration(
             gradient: LinearGradient(begin: Alignment.centerLeft, tileMode: TileMode.mirror, end: Alignment.topRight, colors: [

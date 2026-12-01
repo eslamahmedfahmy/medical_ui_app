@@ -39,7 +39,7 @@ class _ProfilePageState extends State<ProfilePage> with AutomaticKeepAliveClient
   Widget build(BuildContext context) {
     super.build(context);
     return Obx(() {
-      selectedIndex.value;
+      Get.find<NavController>().selectedIndex.value;
       return Container(
         decoration: const BoxDecoration(
             gradient: LinearGradient(begin: Alignment.centerLeft, tileMode: TileMode.mirror, end: Alignment.topRight, colors: [
