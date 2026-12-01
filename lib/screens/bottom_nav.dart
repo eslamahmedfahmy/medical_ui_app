@@ -1,5 +1,5 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:medical_ui_app/constant/color_constant.dart';
@@ -9,7 +9,6 @@ import 'chat_screen.dart';
 import 'feed_screen.dart';
 import 'home_screen.dart';
 
-
 class BottomNavPage extends StatefulWidget {
   const BottomNavPage({
     super.key,
@@ -18,11 +17,10 @@ class BottomNavPage extends StatefulWidget {
   @override
   State<BottomNavPage> createState() => _BottomNavPageState();
 }
+
 RxInt selectedIndex = 0.obs;
+
 class _BottomNavPageState extends State<BottomNavPage> {
-
-
-
   Future<bool?> showExitPopup(BuildContext context) async {
     return await showDialog(
         context: context,
@@ -35,7 +33,11 @@ class _BottomNavPageState extends State<BottomNavPage> {
                 children: [
                   Text(
                     "Do you want to exit?",
-                    style: TextStyle(fontFamily: "Montserrat", fontSize: 18.sp, fontWeight: FontWeight.w800, color: kBlackColor),
+                    style: TextStyle(
+                        fontFamily: "Montserrat",
+                        fontSize: 18.sp,
+                        fontWeight: FontWeight.w800,
+                        color: kBlackColor),
                   ),
                   SizedBox(height: 20.h),
                   Row(
@@ -43,29 +45,38 @@ class _BottomNavPageState extends State<BottomNavPage> {
                       Expanded(
                         child: ElevatedButton(
                           onPressed: () {
-                            exit(0);
+                            SystemNavigator.pop();
                           },
-                          style: ElevatedButton.styleFrom(backgroundColor: kRedColor),
+                          style: ElevatedButton.styleFrom(
+                              backgroundColor: kRedColor),
                           child: Text(
                             "Yes",
-                            style: TextStyle(fontFamily: "Montserrat", fontSize: 15.sp, fontWeight: FontWeight.w800, color: kWhiteColor),
+                            style: TextStyle(
+                                fontFamily: "Montserrat",
+                                fontSize: 15.sp,
+                                fontWeight: FontWeight.w800,
+                                color: kWhiteColor),
                           ),
                         ),
                       ),
                       SizedBox(width: 15.w),
                       Expanded(
                           child: ElevatedButton(
-                            onPressed: () {
-                              Navigator.of(context).pop();
-                            },
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: kWhiteColor,
-                            ),
-                            child: Text(
-                              "No",
-                              style: TextStyle(fontFamily: "Montserrat", fontSize: 15.sp, fontWeight: FontWeight.w800, color: kBlackColor),
-                            ),
-                          ))
+                        onPressed: () {
+                          Navigator.of(context).pop();
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: kWhiteColor,
+                        ),
+                        child: Text(
+                          "No",
+                          style: TextStyle(
+                              fontFamily: "Montserrat",
+                              fontSize: 15.sp,
+                              fontWeight: FontWeight.w800,
+                              color: kBlackColor),
+                        ),
+                      ))
                     ],
                   )
                 ],
@@ -83,8 +94,7 @@ class _BottomNavPageState extends State<BottomNavPage> {
         if (!didPop) showExitPopup(context);
       },
       child: Scaffold(
-        body:
-        Obx(() {
+        body: Obx(() {
           return IndexedStack(
             index: selectedIndex.value,
             children: const [
@@ -183,8 +193,6 @@ class _BottomNavPageState extends State<BottomNavPage> {
             ],
             onTap: (index) {
               selectedIndex.value = index;
-
-              debugPrint('current index is $index');
             },
             currentIndex: selectedIndex.value,
           );

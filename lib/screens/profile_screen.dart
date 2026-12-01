@@ -54,7 +54,7 @@ class _ProfilePageState extends State<ProfilePage> with AutomaticKeepAliveClient
         child: Scaffold(
           backgroundColor: Colors.transparent,
           body: VisibilityDetector(
-            key: UniqueKey(),
+            key: const ValueKey('profile-visibility'),
             onVisibilityChanged: (visiblityInfo) {
             if (!mounted) return;
               if (visiblityInfo.visibleFraction > 0.8) {

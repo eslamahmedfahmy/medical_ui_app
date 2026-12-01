@@ -64,7 +64,7 @@ class _FeedPageState extends State<FeedPage> with AutomaticKeepAliveClientMixin,
         child: Scaffold(
           backgroundColor: Colors.transparent,
           body: VisibilityDetector(
-            key: UniqueKey(),
+            key: const ValueKey('feed-visibility'),
             onVisibilityChanged: (visiblityInfo) {
             if (!mounted) return;
               if (visiblityInfo.visibleFraction > 0.8) {

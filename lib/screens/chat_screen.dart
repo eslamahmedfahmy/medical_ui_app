@@ -55,7 +55,7 @@ class _ChatScreenState extends State<ChatScreen> with AutomaticKeepAliveClientMi
         child: Scaffold(
           backgroundColor: Colors.transparent,
           body: VisibilityDetector(
-            key: UniqueKey(),
+            key: const ValueKey('chat-visibility'),
             onVisibilityChanged: (visiblityInfo) {
             if (!mounted) return;
               if (visiblityInfo.visibleFraction > 0.8) {

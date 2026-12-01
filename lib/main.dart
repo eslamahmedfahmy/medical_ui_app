@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:medical_ui_app/screens/bottom_nav.dart';
 
-
-
 void main() {
   runApp(const MyApp());
 }
@@ -20,11 +18,11 @@ class MyApp extends StatelessWidget {
       splitScreenMode: true,
       builder: (BuildContext context, child) {
         return MaterialApp(
-          title: 'Flutter Demo',
+          title: 'Medical UI',
           debugShowCheckedModeBanner: false,
           theme: ThemeData(
             primarySwatch: Colors.grey,
-            fontFamily: 'montserrat',
+            fontFamily: 'Montserrat',
           ),
           home: const BottomNavPage(),
         );

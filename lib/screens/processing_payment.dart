@@ -12,19 +12,27 @@ class ProcessingPaymentPage extends StatefulWidget {
 }
 
 class _ProcessingPaymentPageState extends State<ProcessingPaymentPage> {
+  // Simulated payment: created once, not on every rebuild.
+  final Future<void> _payment =
+      Future<void>.delayed(const Duration(seconds: 3));
+
   @override
   Widget build(BuildContext context) {
     return Container(
       decoration: const BoxDecoration(
-          gradient: LinearGradient(begin: Alignment.centerLeft, tileMode: TileMode.mirror, end: Alignment.topRight, colors: [
-        Color(0XFFfafcfe),
-        Color(0XFFd9e9ea),
-        Color(0XFFfafcfe),
-        Color(0XFFfafcfe),
-        Color(0XFFd9e9ea),
-        Color(0XFFf6cac0),
-        Color(0XFFf6ccc1),
-      ])),
+          gradient: LinearGradient(
+              begin: Alignment.centerLeft,
+              tileMode: TileMode.mirror,
+              end: Alignment.topRight,
+              colors: [
+            Color(0XFFfafcfe),
+            Color(0XFFd9e9ea),
+            Color(0XFFfafcfe),
+            Color(0XFFfafcfe),
+            Color(0XFFd9e9ea),
+            Color(0XFFf6cac0),
+            Color(0XFFf6ccc1),
+          ])),
       child: Scaffold(
         backgroundColor: Colors.transparent,
         body: Column(
@@ -33,7 +41,7 @@ class _ProcessingPaymentPageState extends State<ProcessingPaymentPage> {
           children: [
             Center(
               child: FutureBuilder(
-                future: Future.delayed(const Duration(seconds: 3)), // simulate a 3-second delay
+                future: _payment,
                 builder: (BuildContext context, AsyncSnapshot snapshot) {
                   if (snapshot.connectionState == ConnectionState.waiting) {
                     return Column(
@@ -56,7 +64,7 @@ class _ProcessingPaymentPageState extends State<ProcessingPaymentPage> {
                                   ),
                                 ],
                               ),
-                             ),
+                            ),
                             Positioned(
                               left: 2,
                               right: 0.w,
@@ -72,10 +80,13 @@ class _ProcessingPaymentPageState extends State<ProcessingPaymentPage> {
                                     height: 120.h,
                                     width: 120.w,
                                     child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.center,
-                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
                                       children: [
-                                        Icon(Icons.more_horiz_rounded, size: 50.sp, color: kWhiteColor),
+                                        Icon(Icons.more_horiz_rounded,
+                                            size: 50.sp, color: kWhiteColor),
                                       ],
                                     )),
                               ),
@@ -85,7 +96,11 @@ class _ProcessingPaymentPageState extends State<ProcessingPaymentPage> {
                         SizedBox(height: 20.h),
                         Text(
                           'Processing Your Payment',
-                          style: TextStyle(fontWeight: FontWeight.bold, fontFamily: "Montserrat", fontSize: 35.sp, color: kBlackColor),
+                          style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontFamily: "Montserrat",
+                              fontSize: 35.sp,
+                              color: kBlackColor),
                           textAlign: TextAlign.center,
                         ),
                       ],
@@ -98,7 +113,8 @@ class _ProcessingPaymentPageState extends State<ProcessingPaymentPage> {
                           decoration: BoxDecoration(
                             color: Colors.transparent,
                             shape: BoxShape.circle,
-                            border: Border.all(color: Colors.grey.shade300, width: 2),
+                            border: Border.all(
+                                color: Colors.grey.shade300, width: 2),
                           ),
                           width: 120.w,
                           height: 130.h,
@@ -112,14 +128,19 @@ class _ProcessingPaymentPageState extends State<ProcessingPaymentPage> {
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Icon(Icons.done, size: 50, color: kWhiteColor),
+                                  Icon(Icons.done,
+                                      size: 50, color: kWhiteColor),
                                 ],
                               )),
                         ),
                         SizedBox(height: 20.h),
                         Text(
                           'Your Payment Success',
-                          style: TextStyle(fontWeight: FontWeight.bold, fontFamily: "Montserrat", fontSize: 35.sp, color: kBlackColor),
+                          style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontFamily: "Montserrat",
+                              fontSize: 35.sp,
+                              color: kBlackColor),
                           textAlign: TextAlign.center,
                         ),
                       ],
@@ -151,7 +172,11 @@ class _ProcessingPaymentPageState extends State<ProcessingPaymentPage> {
                 ),
                 child: Text(
                   "Back to Home",
-                  style: TextStyle(fontWeight: FontWeight.bold, fontFamily: "Montserrat", fontSize: 15.sp, color: kWhiteColor),
+                  style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontFamily: "Montserrat",
+                      fontSize: 15.sp,
+                      color: kWhiteColor),
                 ),
               ),
             ),
