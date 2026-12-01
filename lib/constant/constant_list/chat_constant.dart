@@ -7,7 +7,7 @@ import 'package:medical_ui_app/constant/string_constant.dart';
 
 
 class ChatConstantScreen extends StatefulWidget {
-  const ChatConstantScreen({Key? key}) : super(key: key);
+  const ChatConstantScreen({super.key});
 
   @override
   State<ChatConstantScreen> createState() => _ChatConstantScreenState();

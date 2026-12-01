@@ -6,12 +6,14 @@ import '../constant/color_constant.dart';
 import 'bottom_sheet.dart';
 
 class LocationPage extends StatefulWidget {
+  const LocationPage({super.key});
+
   @override
   LocationPageState createState() => LocationPageState();
 }
 
 class LocationPageState extends State<LocationPage> {
-  Completer<GoogleMapController> _controller = Completer();
+  final Completer<GoogleMapController> _controller = Completer();
   @override
   void initState() {
     super.initState();
@@ -72,47 +74,45 @@ class LocationPageState extends State<LocationPage> {
   }
 
   Widget _buildContainer() {
-    return Container(
-      child: Align(
-        alignment: Alignment.bottomLeft,
-        child: Container(
-          margin: const EdgeInsets.symmetric(vertical: 20.0),
-          height: 150.0,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            children: <Widget>[
-              const SizedBox(width: 10.0),
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: _boxes(Icons.location_on, 18.922370, 72.834504, "clubHallandale"),
+    return Align(
+      alignment: Alignment.bottomLeft,
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: 20.0),
+        height: 150.0,
+        child: ListView(
+          scrollDirection: Axis.horizontal,
+          children: <Widget>[
+            const SizedBox(width: 10.0),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: _boxes(Icons.location_on, 18.922370, 72.834504, "clubHallandale"),
+            ),
+            const SizedBox(width: 10.0),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: _boxes(Icons.location_on, 18.982990, 72.808954, "park"),
+            ),
+            const SizedBox(width: 10.0),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: _boxes(Icons.location_on, 19.017049, 72.830228, "chateauResidences"),
+            ),
+            const SizedBox(width: 10.0),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: _boxes(Icons.location_on, 19.099074, 72.826454, "park"),
+            ),
+            const SizedBox(width: 10.0),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: _boxes(
+                Icons.location_on,
+                18.941693,
+                72.823619,
+                "clubHallandale",
               ),
-              const SizedBox(width: 10.0),
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: _boxes(Icons.location_on, 18.982990, 72.808954, "park"),
-              ),
-              const SizedBox(width: 10.0),
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: _boxes(Icons.location_on, 19.017049, 72.830228, "chateauResidences"),
-              ),
-              const SizedBox(width: 10.0),
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: _boxes(Icons.location_on, 19.099074, 72.826454, "park"),
-              ),
-              const SizedBox(width: 10.0),
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: _boxes(
-                  Icons.location_on,
-                  18.941693,
-                  72.823619,
-                  "clubHallandale",
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -123,25 +123,23 @@ class LocationPageState extends State<LocationPage> {
       onTap: () {
         _gotoLocation(lat, long);
       },
-      child: Container(
-        child: FittedBox(
-          child: Material(
-              color: Colors.white,
-              elevation: 14.0,
-              borderRadius: BorderRadius.circular(24.0),
-              shadowColor: const Color(0x802196F3),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: <Widget>[
-                  Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: myDetailsContainer1(
-                      placeName,
-                    ),
+      child: FittedBox(
+        child: Material(
+            color: Colors.white,
+            elevation: 14.0,
+            borderRadius: BorderRadius.circular(24.0),
+            shadowColor: const Color(0x802196F3),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: <Widget>[
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: myDetailsContainer1(
+                    placeName,
                   ),
-                ],
-              )),
-        ),
+                ),
+              ],
+            )),
       ),
     );
   }
@@ -241,7 +239,7 @@ class LocationPageState extends State<LocationPage> {
   }
 
   Widget _buildGoogleMap(BuildContext context) {
-    return Container(
+    return SizedBox(
       height: MediaQuery.of(context).size.height,
       width: MediaQuery.of(context).size.width,
       child: GoogleMap(

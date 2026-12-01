@@ -1,29 +1,32 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:medical_ui_app/constant/color_constant.dart';
-import 'MAPS.dart';
-import 'Profile_screen.dart';
+import 'maps_screen.dart';
+import 'profile_screen.dart';
 import 'chat_screen.dart';
-import 'feed_Screen.dart';
+import 'feed_screen.dart';
 import 'home_screen.dart';
-
 
 class BottomNavPage extends StatefulWidget {
   const BottomNavPage({
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   State<BottomNavPage> createState() => _BottomNavPageState();
 }
-RxInt selectedIndex = 0.obs;
+
+/// Holds the selected bottom-navigation tab.
+class NavController extends GetxController {
+  final RxInt selectedIndex = 0.obs;
+}
+
+
 class _BottomNavPageState extends State<BottomNavPage> {
-
-
-
-  Future<bool> showExitPopup(context) async {
+  final NavController _nav = Get.put(NavController());
+  Future<bool?> showExitPopup(BuildContext context) async {
     return await showDialog(
         context: context,
         builder: (BuildContext context) {
@@ -35,7 +38,11 @@ class _BottomNavPageState extends State<BottomNavPage> {
                 children: [
                   Text(
                     "Do you want to exit?",
-                    style: TextStyle(fontFamily: "Montserrat", fontSize: 18.sp, fontWeight: FontWeight.w800, color: kBlackColor),
+                    style: TextStyle(
+                        fontFamily: "Montserrat",
+                        fontSize: 18.sp,
+                        fontWeight: FontWeight.w800,
+                        color: kBlackColor),
                   ),
                   SizedBox(height: 20.h),
                   Row(
@@ -43,29 +50,38 @@ class _BottomNavPageState extends State<BottomNavPage> {
                       Expanded(
                         child: ElevatedButton(
                           onPressed: () {
-                            exit(0);
+                            SystemNavigator.pop();
                           },
-                          style: ElevatedButton.styleFrom(backgroundColor: kRedColor),
+                          style: ElevatedButton.styleFrom(
+                              backgroundColor: kRedColor),
                           child: Text(
                             "Yes",
-                            style: TextStyle(fontFamily: "Montserrat", fontSize: 15.sp, fontWeight: FontWeight.w800, color: kWhiteColor),
+                            style: TextStyle(
+                                fontFamily: "Montserrat",
+                                fontSize: 15.sp,
+                                fontWeight: FontWeight.w800,
+                                color: kWhiteColor),
                           ),
                         ),
                       ),
                       SizedBox(width: 15.w),
                       Expanded(
                           child: ElevatedButton(
-                            onPressed: () {
-                              Navigator.of(context).pop();
-                            },
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: kWhiteColor,
-                            ),
-                            child: Text(
-                              "No",
-                              style: TextStyle(fontFamily: "Montserrat", fontSize: 15.sp, fontWeight: FontWeight.w800, color: kBlackColor),
-                            ),
-                          ))
+                        onPressed: () {
+                          Navigator.of(context).pop();
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: kWhiteColor,
+                        ),
+                        child: Text(
+                          "No",
+                          style: TextStyle(
+                              fontFamily: "Montserrat",
+                              fontSize: 15.sp,
+                              fontWeight: FontWeight.w800,
+                              color: kBlackColor),
+                        ),
+                      ))
                     ],
                   )
                 ],
@@ -77,13 +93,15 @@ class _BottomNavPageState extends State<BottomNavPage> {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () => showExitPopup(context),
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop) showExitPopup(context);
+      },
       child: Scaffold(
-        body:
-        Obx(() {
+        body: Obx(() {
           return IndexedStack(
-            index: selectedIndex.value,
+            index: _nav.selectedIndex.value,
             children: const [
               HomePage(),
               FeedPage(),
@@ -179,11 +197,9 @@ class _BottomNavPageState extends State<BottomNavPage> {
               ),
             ],
             onTap: (index) {
-              selectedIndex.value = index;
-
-              debugPrint('current index is $index');
+              _nav.selectedIndex.value = index;
             },
-            currentIndex: selectedIndex.value,
+            currentIndex: _nav.selectedIndex.value,
           );
         }),
       ),

@@ -1,7 +1,7 @@
 import 'package:buttons_tabbar/buttons_tabbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
+import 'package:get/get.dart';
 import 'package:medical_ui_app/constant/constant_list/profile_list.dart';
 import 'package:medical_ui_app/screens/bottom_nav.dart';
 import 'package:visibility_detector/visibility_detector.dart';
@@ -15,7 +15,7 @@ import '../constant/string_constant.dart';
 
 class FeedPage extends StatefulWidget {
 
-  const FeedPage({Key? key,}) : super(key: key);
+  const FeedPage({super.key,});
 
   @override
   State<FeedPage> createState() => _FeedPageState();
@@ -38,12 +38,18 @@ class _FeedPageState extends State<FeedPage> with AutomaticKeepAliveClientMixin,
   }
 
   @override
+  void dispose() {
+    _animationController.dispose();
+    super.dispose();
+  }
+
+  @override
   bool get wantKeepAlive => true;
   @override
   Widget build(BuildContext context) {
     super.build(context);
     return Obx(() {
-     selectedIndex.value;
+     Get.find<NavController>().selectedIndex.value;
       return Container(
         decoration: const BoxDecoration(
             gradient: LinearGradient(begin: Alignment.centerLeft, tileMode: TileMode.mirror, end: Alignment.topRight, colors: [
@@ -58,13 +64,12 @@ class _FeedPageState extends State<FeedPage> with AutomaticKeepAliveClientMixin,
         child: Scaffold(
           backgroundColor: Colors.transparent,
           body: VisibilityDetector(
-            key: UniqueKey(),
+            key: const ValueKey('feed-visibility'),
             onVisibilityChanged: (visiblityInfo) {
+            if (!mounted) return;
               if (visiblityInfo.visibleFraction > 0.8) {
-                print('srat===========');
                 _animationController.forward();
               } else {
-                print('srat====2222=======');
 
                 _animationController.reset();
               }

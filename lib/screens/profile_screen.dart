@@ -10,7 +10,7 @@ import '../constant/color_constant.dart';
 import '../constant/constant_list/profile_list.dart';
 
 class ProfilePage extends StatefulWidget {
-  const ProfilePage({Key? key}) : super(key: key);
+  const ProfilePage({super.key});
 
   @override
   State<ProfilePage> createState() => _ProfilePageState();
@@ -28,12 +28,18 @@ class _ProfilePageState extends State<ProfilePage> with AutomaticKeepAliveClient
   }
 
   @override
+  void dispose() {
+    _animationController.dispose();
+    super.dispose();
+  }
+
+  @override
   bool get wantKeepAlive => true;
   @override
   Widget build(BuildContext context) {
     super.build(context);
     return Obx(() {
-      selectedIndex.value;
+      Get.find<NavController>().selectedIndex.value;
       return Container(
         decoration: const BoxDecoration(
             gradient: LinearGradient(begin: Alignment.centerLeft, tileMode: TileMode.mirror, end: Alignment.topRight, colors: [
@@ -48,13 +54,12 @@ class _ProfilePageState extends State<ProfilePage> with AutomaticKeepAliveClient
         child: Scaffold(
           backgroundColor: Colors.transparent,
           body: VisibilityDetector(
-            key: UniqueKey(),
+            key: const ValueKey('profile-visibility'),
             onVisibilityChanged: (visiblityInfo) {
+            if (!mounted) return;
               if (visiblityInfo.visibleFraction > 0.8) {
-                print('srat===========');
                 _animationController.forward();
               } else {
-                print('srat====2222=======');
 
                 _animationController.reset();
               }

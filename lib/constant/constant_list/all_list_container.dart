@@ -89,13 +89,13 @@ class AllList extends StatelessWidget {
   final String? desc1;
 
   const AllList({
-    Key? key,
+    super.key,
     required this.titles,
     required this.subtitle,
     this.desc,
     this.desc1,
     required this.title,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
